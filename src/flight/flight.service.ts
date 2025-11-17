@@ -53,21 +53,12 @@ export class FlightService implements OnModuleDestroy {
   ];
 
   private lostZones = [
-    { lat: 54.510635879333144, lon: 36.25980525245943, radius: 50000 }, //Калуга
-    { lat: 57.61066041217554, lon: 39.84095401557063, radius: 30000 }, //Ярославль
+    { lat: 54.510635879333144, lon: 36.25980525245943, radius: 50000 },
+    { lat: 57.61066041217554, lon: 39.84095401557063, radius: 30000 },
     { lat: 54.2, lon: 36.0, radius: 45000 },
   ];
 
   constructor() {
-    // this.createFlight({
-    //   id: 'TEST-001',
-    //   lat: 50.4501,
-    //   lon: 30.5234,
-    //   alt: 10000,
-    //   heading: 90,
-    //   speed: 250,
-    // });
-
     this.tickSub = interval(this.tickMs).subscribe(() => this.tick());
   }
 
@@ -142,7 +133,7 @@ export class FlightService implements OnModuleDestroy {
       const isTooLong =
         (flight.timestamp || 0) -
           flight.history[flight.history?.length - 1]?.timestamp >
-        3000;
+        3000; //для демонстрації встановленно таймер менше ніж 5 хвилин на втрату сигналу
       if (isTooLong) {
         this.flights.delete(flight.id);
         this.events.emit('flightRemoved', flight.id);
